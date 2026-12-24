@@ -20,7 +20,14 @@ let currentPhotoIdx = -1;
 let photoOpen = false;
 let photoAnimTimer = null;
 
-const app = createStarlightScene(container, (idx) => openPolaroid(idx));
+function hideAllChrome() {
+  $('bottomBar').classList.add('ui-hidden');
+  $('controlDock').classList.add('ui-hidden');
+  $('toggleUiBtn').classList.add('hidden-tab');
+  $('statusHint').classList.add('ui-hidden');
+}
+
+const app = createStarlightScene(container, (idx) => openPolaroid(idx), hideAllChrome);
 
 // 启动时自动加载 photos/ 文件夹 + 浏览器本地导入的回忆照片（空相册也能优雅运行）
 async function syncPhotos(silent = true) {
@@ -128,6 +135,10 @@ $('togglePhotosBtn').addEventListener('click', () => {
 function setDockOpen(open) {
   $('controlDock').classList.toggle('ui-hidden', !open);
   $('toggleUiBtn').classList.toggle('hidden-tab', open);
+  if (open) {
+    $('bottomBar').classList.remove('ui-hidden');
+    $('statusHint').classList.remove('ui-hidden');
+  }
 }
 $('toggleUiBtn').addEventListener('click', () => setDockOpen(true));
 $('closeDockBtn').addEventListener('click', () => setDockOpen(false));

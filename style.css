@@ -64,7 +64,9 @@ html, body {
   color: var(--text-sub);
   letter-spacing: 1.6px;
   opacity: 0.56;
+  transition: opacity .35s ease;
 }
+.sub-title.ui-hidden { opacity: 0; pointer-events: none; }
 
 /* 右侧可收起极简拉手胶囊（不占星空画面） */
 .dock-tab {

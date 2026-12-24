@@ -397,7 +397,7 @@ function createLocalSparkPool(parent, maxCount) {
   return { burst, step };
 }
 
-export function createSantaSystem(scene, emitBurstFn, camera) {
+export function createSantaSystem(scene, emitBurstFn, camera, onAfterDrop) {
   const santaGroup = new THREE.Group();
   scene.add(santaGroup);
 
@@ -434,6 +434,7 @@ export function createSantaSystem(scene, emitBurstFn, camera) {
     startX: 0,
     startY: 0,
     droppedThisPass: false,
+    afterDropFired: false,
   };
   const DROP_SETTLE_TIME = 2.85;
   const DROP_HOLD_END = 14.5;
@@ -452,6 +453,7 @@ export function createSantaSystem(scene, emitBurstFn, camera) {
     dropState.startY = Math.max(window.innerHeight * 0.12, Math.min(window.innerHeight * 0.42, sy));
     dropState.age = 0;
     dropState.active = true;
+    dropState.afterDropFired = false;
     dropEl.hidden = false;
     dropEl.style.opacity = '0';
     dropEl.style.transform = `translate3d(${dropState.startX}px, ${dropState.startY}px, 0) translate(-50%, -22%) scale(0.32)`;
@@ -485,6 +487,10 @@ export function createSantaSystem(scene, emitBurstFn, camera) {
       dropEl.style.opacity = op.toFixed(3);
       dropEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${sc.toFixed(3)}) rotate(${swayRot.toFixed(2)}deg)`;
     } else if (t < DROP_HOLD_END) {
+      if (!dropState.afterDropFired) {
+        dropState.afterDropFired = true;
+        if (onAfterDrop) onAfterDrop();
+      }
       const idleT = t - DROP_SETTLE_TIME;
       const bobY = Math.sin(idleT * 1.45) * 6.5;
       const swayX = Math.sin(idleT * 0.95) * 4.5;

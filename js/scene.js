@@ -27,7 +27,7 @@ const LEAD_START = 1.6;   // 银河绽开近半时，领航星从容起飞
 const LEAD_DUR = 7.8;     // 领航星优雅缓慢盘旋上升耗时（比之前慢一倍）
 const LEAD_END = LEAD_START + LEAD_DUR; // 9.4s 落定树顶
 
-export function createStarlightScene(container, onPhotoClick) {
+export function createStarlightScene(container, onPhotoClick, onSantaDropComplete) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#03110a');
   scene.fog = new THREE.FogExp2('#03110a', 0.011);
@@ -55,7 +55,10 @@ export function createStarlightScene(container, onPhotoClick) {
   const veil = createGossamerVeil(root);
   const polaris = createDiamondPolaris(root, starTex);
   const diamondSnow = createFallingDiamonds(scene);
-  const santa = createSantaSystem(scene, null, camera);
+  const santa = createSantaSystem(scene, null, camera, () => {
+    effects.triggerDiamondRain(14.0);
+    if (onSantaDropComplete) onSantaDropComplete();
+  });
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   // 1. 脚下浩瀚螺旋银河涟漪星海（38000 颗细沙，慢慢旋转绽开）
