@@ -104,8 +104,8 @@ export function createGossamerVeil(root) {
       }
     `,
     uniforms: {
-      uColorA: { value: new THREE.Color('#eef7ff') },
-      uColorB: { value: new THREE.Color('#8ac4ff') },
+      uColorA: { value: new THREE.Color('#d9ffe9') },
+      uColorB: { value: new THREE.Color('#6ef2ab') },
       uTime: { value: 0 },
       uGrow: { value: 0 },
       uPixelRatio: { value: dpr },
@@ -258,7 +258,7 @@ export function createFallingDiamonds(scene) {
         gl_FragColor = vec4(col, shape * clamp(0.52 + 0.48 * vGlint, 0.0, 0.98));
       }
     `,
-    uniforms: { uTint: { value: new THREE.Color('#cceaff') }, uTime: { value: 0 }, uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+    uniforms: { uTint: { value: new THREE.Color('#6ef2ab') }, uTime: { value: 0 }, uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) } },
     transparent: true, depthWrite: false, blending: THREE.NormalBlending,
   });
   scene.add(new THREE.Points(geo, mat));

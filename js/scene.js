@@ -29,8 +29,8 @@ const LEAD_END = LEAD_START + LEAD_DUR; // 9.4s 落定树顶
 
 export function createStarlightScene(container, onPhotoClick) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#040b1e');
-  scene.fog = new THREE.FogExp2('#040b1e', 0.011);
+  scene.background = new THREE.Color('#03110a');
+  scene.fog = new THREE.FogExp2('#03110a', 0.011);
   const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 220);
   camera.position.set(0, 7.2, 30.2);
   camera.lookAt(0, 2.45, 0);
@@ -55,7 +55,7 @@ export function createStarlightScene(container, onPhotoClick) {
   const veil = createGossamerVeil(root);
   const polaris = createDiamondPolaris(root, starTex);
   const diamondSnow = createFallingDiamonds(scene);
-  const santa = createSantaSystem(scene, null);
+  const santa = createSantaSystem(scene, null, camera);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   // 1. 脚下浩瀚螺旋银河涟漪星海（38000 颗细沙，慢慢旋转绽开）
@@ -202,7 +202,7 @@ export function createStarlightScene(container, onPhotoClick) {
   }
 
   // 主题、形态与开场导演状态机
-  let activeTheme = 'silver', activeShape = 'tree', introTime = 0, introLandedBurst = false;
+  let activeTheme = 'emerald', activeShape = 'tree', introTime = 0, introLandedBurst = false;
 
   function replayIntro() {
     introTime = 0;
@@ -294,7 +294,7 @@ export function createStarlightScene(container, onPhotoClick) {
     };
   }
 
-  setTheme('silver');
+  setTheme('emerald');
   replayIntro();
 
   const ctrl = {

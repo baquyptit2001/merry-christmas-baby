@@ -1,14 +1,14 @@
 :root {
-  --bg-top: #030714;
-  --bg-mid: #08152e;
-  --bg-bot: #02050d;
-  --glass: rgba(8, 16, 34, 0.42);
-  --glass-border: rgba(190, 224, 255, 0.18);
-  --text-main: #eef5ff;
-  --text-sub: rgba(214, 232, 255, 0.6);
-  --accent: #b7e4ff;
-  --accent-soft: rgba(165, 218, 255, 0.16);
-  --title-glow: rgba(155, 215, 255, 0.45);
+  --bg-top: #020c07;
+  --bg-mid: #072617;
+  --bg-bot: #010603;
+  --glass: rgba(6, 22, 14, 0.48);
+  --glass-border: rgba(132, 240, 182, 0.22);
+  --text-main: #effff6;
+  --text-sub: rgba(196, 242, 218, 0.65);
+  --accent: #6ef2ab;
+  --accent-soft: rgba(94, 232, 156, 0.18);
+  --title-glow: rgba(84, 235, 146, 0.58);
 }
 
 * { box-sizing: border-box; }
@@ -373,7 +373,98 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* 圣诞老人空降「Merry Christmas Baby ♥️」降落伞祝福横幅 */
+.santa-drop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 14;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-origin: center top;
+}
+.santa-drop[hidden] { display: none !important; }
+.drop-rig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.drop-chute {
+  width: min(56vw, 220px);
+  margin-bottom: -8px;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.5));
+}
+.drop-chute-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.drop-card {
+  position: relative;
+  padding: 12px 26px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 228, 152, 0.55);
+  background: linear-gradient(135deg, rgba(10, 34, 22, 0.68), rgba(38, 12, 24, 0.62));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(255, 130, 170, 0.34),
+    inset 0 0 18px rgba(255, 232, 160, 0.16);
+}
+.drop-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.drop-label {
+  font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", "Zapfino", cursive;
+  font-size: clamp(22px, 4.2vw, 38px);
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #fff9e6 0%, #ffe08a 38%, #ffd1e3 72%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 214, 120, 0.62)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+}
+.drop-heart {
+  display: inline-block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(20px, 3.6vw, 32px);
+  line-height: 1;
+  color: #ff4778;
+  filter: drop-shadow(0 0 12px rgba(255, 68, 120, 0.92));
+  animation: dropHeartBeat 1.2s ease-in-out infinite;
+}
+.drop-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1;
+  animation: dropSparkle 2.1s ease-in-out infinite;
+}
+.drop-sparkle.s1 { top: -8px; left: 16px; color: #ffe799; animation-delay: 0s; }
+.drop-sparkle.s2 { top: -10px; right: 20px; color: #ff85ad; font-size: 12px; animation-delay: 0.55s; }
+.drop-sparkle.s3 { bottom: -8px; left: 32px; color: #a3ffcb; animation-delay: 1.05s; }
+.drop-sparkle.s4 { bottom: -9px; right: 26px; color: #ff9ec2; font-size: 11px; animation-delay: 1.55s; }
+
+@keyframes dropHeartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+@keyframes dropSparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) translateY(0); }
+  50% { opacity: 1; transform: scale(1.2) translateY(-3px); }
+}
+
 @media (max-width: 720px) {
   .dock { top: auto; bottom: 72px; right: 12px; left: 12px; width: auto; transform: none; max-height: 40vh; overflow-y: auto; }
   .dock.ui-hidden { transform: translateY(20px); }
+  .drop-card { padding: 10px 18px 11px; }
 }

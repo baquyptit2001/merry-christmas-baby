@@ -25,7 +25,7 @@
         <path id="merryArcPath" d="M 42,102 Q 320,16 598,102" fill="none" />
         <linearGradient id="merryArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="50%" id="arcStopMid" stop-color="#b7e4ff" />
+          <stop offset="50%" id="arcStopMid" stop-color="#6ef2ab" />
           <stop offset="100%" stop-color="#ffffff" />
         </linearGradient>
       </defs>
@@ -36,6 +36,42 @@
     <p class="sub-title" id="statusHint">轻拖旋转星海 · 点亮微光记忆 · 单指左滑银河雨 · 右滑五彩烟花</p>
   </header>
 
+  <!-- 圣诞老人雪橇空降祝福横幅 -->
+  <div class="santa-drop" id="santaDrop" hidden aria-live="polite">
+    <div class="drop-rig">
+      <div class="drop-chute" aria-hidden="true">
+        <svg class="drop-chute-svg" viewBox="0 0 220 74" fill="none">
+          <defs>
+            <linearGradient id="chuteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d62839" />
+              <stop offset="50%" stop-color="#ff6b8b" />
+              <stop offset="100%" stop-color="#d62839" />
+            </linearGradient>
+            <linearGradient id="cordGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffe79e" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#fff6d6" stop-opacity="0.5" />
+            </linearGradient>
+          </defs>
+          <path d="M 64,28 Q 110,-6 156,28 Q 134,20 110,28 Q 86,20 64,28 Z" fill="url(#chuteGrad)" stroke="#ffe599" stroke-width="1.5" />
+          <circle cx="110" cy="11" r="3" fill="#fff6d1" />
+          <path d="M 66,27 Q 48,50 28,74" stroke="url(#cordGrad)" stroke-width="1.3" />
+          <path d="M 92,25 Q 84,50 76,74" stroke="url(#cordGrad)" stroke-width="1.1" />
+          <path d="M 128,25 Q 136,50 144,74" stroke="url(#cordGrad)" stroke-width="1.1" />
+          <path d="M 154,27 Q 172,50 192,74" stroke="url(#cordGrad)" stroke-width="1.3" />
+        </svg>
+      </div>
+      <div class="drop-card">
+        <span class="drop-sparkle s1" aria-hidden="true">✦</span>
+        <span class="drop-sparkle s2" aria-hidden="true">♥</span>
+        <span class="drop-sparkle s3" aria-hidden="true">✧</span>
+        <span class="drop-sparkle s4" aria-hidden="true">♥</span>
+        <div class="drop-text">
+          <span class="drop-label">Merry Christmas Baby</span><span class="drop-heart">♥️</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 右侧可收起极简拉手（默认收起侧边栏，把纯净星空还给画面） -->
   <button class="dock-tab" id="toggleUiBtn" title="展开或收起控制侧边栏 (H)">✦ 菜单</button>
 
@@ -45,11 +81,12 @@
     <button class="orb-btn active" data-shape-quick="tree" title="星钻圣诞树">▲</button>
     <button class="orb-btn" data-shape-quick="ring" title="璀璨星环">◎</button>
     <button class="orb-btn" data-shape-quick="nebula" title="散落星云">✧</button>
+    <button class="orb-btn" id="quickSantaBtn" title="圣诞老人飞过空降祝福">🎅</button>
     <button class="orb-btn" id="quickRainBtn" title="天降钻石银河雨">☄</button>
     <button class="orb-btn" id="quickPhotoBtn" title="抽一张回忆照片">◈</button>
   </nav>
 
-  <!-- 右侧可收起透明侧边抽屉（默认收起） -->
+  <!-- 右侧可收起透明侧边栏抽屉（默认收起） -->
   <aside class="dock ui-hidden" id="controlDock">
     <div class="dock-head">
       <span class="dock-title">星海控制台</span>
@@ -58,10 +95,10 @@
     <div class="dock-section">
       <div class="dock-label">星海主题</div>
       <div class="pill-grid" id="themeGroup">
-        <button class="pill active" data-theme="silver">星海银钻</button>
+        <button class="pill" data-theme="silver">星海银钻</button>
         <button class="pill" data-theme="champagne">香槟金钻</button>
         <button class="pill" data-theme="rose">玫瑰粉钻</button>
-        <button class="pill" data-theme="emerald">祖母绿夜</button>
+        <button class="pill active" data-theme="emerald">祖母绿夜</button>
       </div>
     </div>
 
