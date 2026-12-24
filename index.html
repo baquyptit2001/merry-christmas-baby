@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas · 星钻圣诞树</title>
+  <title>Merry Christmas Baby ♥️</title>
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
     {
@@ -33,7 +33,7 @@
         <textPath href="#merryArcPath" startOffset="50%">Merry Christmas</textPath>
       </text>
     </svg>
-    <p class="sub-title" id="statusHint">轻拖旋转星海 · 点亮微光记忆 · 单指左滑银河雨 · 右滑五彩烟花</p>
+    <p class="sub-title ui-hidden" id="statusHint">轻拖旋转星海 · 点亮微光记忆 · 单指左滑银河雨 · 右滑五彩烟花</p>
   </header>
 
   <!-- 圣诞老人雪橇空降祝福横幅 -->
@@ -72,11 +72,14 @@
     </div>
   </div>
 
-  <!-- 右侧可收起极简拉手（默认收起侧边栏，把纯净星空还给画面） -->
-  <button class="dock-tab" id="toggleUiBtn" title="展开或收起控制侧边栏 (H)">✦ 菜单</button>
+  <!-- 仅在浏览器阻止自动播放时显示的小音符按钮，播放后自动消失 -->
+  <button class="music-hint-btn" id="musicHintBtn" hidden title="Tap to play music" aria-label="Play music">♫</button>
 
-  <!-- 底部极简悬浮微光圆钮 -->
-  <nav class="bottom-bar" id="bottomBar" aria-label="快捷控制">
+  <!-- 右侧可收起极简拉手（默认隐藏，按 H 可呼出） -->
+  <button class="dock-tab hidden-tab" id="toggleUiBtn" title="展开或收起控制侧边栏 (H)">✦ 菜单</button>
+
+  <!-- 底部极简悬浮微光圆钮（默认隐藏，按 H 可呼出） -->
+  <nav class="bottom-bar ui-hidden" id="bottomBar" aria-label="快捷控制">
     <button class="orb-btn" id="replayBtn" title="重播星星螺旋点亮动画 (R)">✦</button>
     <button class="orb-btn active" data-shape-quick="tree" title="星钻圣诞树">▲</button>
     <button class="orb-btn" data-shape-quick="ring" title="璀璨星环">◎</button>

@@ -392,7 +392,10 @@ $('musicBtn').addEventListener('click', async () => {
   if (audioEl) {
     audioMode = 'file';
     await audioEl.play();
-    $('musicBtn').textContent = '♪ 本地音乐律动：开';
+    attachAnalyserIfReady(audioEl);
+    bgStarted = true;
+    if (musicHintBtn) musicHintBtn.hidden = true;
+    $('musicBtn').textContent = '♪ 圣诞音乐：开';
     $('musicBtn').classList.add('active');
     showToast('外围银河海浪正随本地音乐律动 ♪');
   } else {
@@ -462,7 +465,10 @@ $('musicFileInput').addEventListener('change', async (e) => {
   if (!file) return;
   await ensureAudioCtx();
   stopAllAudio();
-  if (audioEl) { audioEl.pause(); URL.revokeObjectURL(audioEl.src); }
+  if (audioEl) {
+    audioEl.pause();
+    if (audioEl.src.startsWith('blob:')) URL.revokeObjectURL(audioEl.src);
+  }
   audioEl = new Audio(URL.createObjectURL(file));
   audioEl.loop = true;
   const src = audioCtx.createMediaElementSource(audioEl);
@@ -470,12 +476,96 @@ $('musicFileInput').addEventListener('change', async (e) => {
   analyser.fftSize = 256;
   analyser.smoothingTimeConstant = 0.72;
   src.connect(analyser); analyser.connect(audioCtx.destination);
+  attachedMediaEls.add(audioEl);
+  if (musicHintBtn) musicHintBtn.hidden = true;
+  bgStarted = true;
+  removeUnlockListeners();
   await audioEl.play();
   audioMode = 'file';
   $('musicBtn').textContent = '♪ 本地音乐律动：开';
   $('musicBtn').classList.add('active');
   showToast(`已载入：${file.name} ♪`);
 });
+
+// 默认背景音乐：进入页面立即尝试播放，若被浏览器自动播放策略拦截则在首次点击/触摸时立刻开播
+const BG_MUSIC_URL = './assets/bg-music.mp3';
+const musicHintBtn = $('musicHintBtn');
+const attachedMediaEls = new WeakSet();
+let bgStarted = false;
+
+audioEl = new Audio(BG_MUSIC_URL);
+audioEl.loop = true;
+audioEl.preload = 'auto';
+audioEl.volume = 0.85;
+
+function attachAnalyserIfReady(el) {
+  if (!el || attachedMediaEls.has(el)) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state !== 'running') return;
+    const src = audioCtx.createMediaElementSource(el);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.72;
+    src.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    attachedMediaEls.add(el);
+  } catch {
+    // 若无法接入频谱分析器，保留原生音频正常播放
+  }
+}
+
+function removeUnlockListeners() {
+  window.removeEventListener('pointerdown', onFirstGesture, true);
+  window.removeEventListener('touchstart', onFirstGesture, true);
+  window.removeEventListener('click', onFirstGesture, true);
+  window.removeEventListener('keydown', onFirstGesture, true);
+}
+
+async function tryStartBgMusic(fromGesture = false) {
+  if (bgStarted && audioEl && !audioEl.paused) return;
+  if (!audioEl) return;
+  try {
+    const playPromise = audioEl.play();
+    if (fromGesture && audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    await playPromise;
+    bgStarted = true;
+    audioMode = 'file';
+    if (musicHintBtn) musicHintBtn.hidden = true;
+    $('musicBtn').textContent = '♪ 圣诞音乐：开';
+    $('musicBtn').classList.add('active');
+    removeUnlockListeners();
+    if (fromGesture) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume().then(() => attachAnalyserIfReady(audioEl)).catch(() => {});
+      else attachAnalyserIfReady(audioEl);
+    } else if (audioCtx && audioCtx.state === 'running') {
+      attachAnalyserIfReady(audioEl);
+    }
+  } catch {
+    // 浏览器拦截了无交互自动播放，显示极简小音符提示并等待首次交互
+    if (musicHintBtn) musicHintBtn.hidden = false;
+  }
+}
+
+function onFirstGesture(e) {
+  if (e && e.target === $('musicBtn')) return;
+  tryStartBgMusic(true);
+}
+
+if (musicHintBtn) {
+  musicHintBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    tryStartBgMusic(true);
+  });
+}
+window.addEventListener('pointerdown', onFirstGesture, true);
+window.addEventListener('touchstart', onFirstGesture, true);
+window.addEventListener('click', onFirstGesture, true);
+window.addEventListener('keydown', onFirstGesture, true);
+tryStartBgMusic(false);
 
 const freqData = new Uint8Array(128);
 (function tickBeat() {
